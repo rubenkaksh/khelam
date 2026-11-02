@@ -21,19 +21,24 @@ abstract final class AppPalette {
   static const Color onPrimary = Color(0xFFFFFFFF);
   static const Color primaryContainer = Color(0xFFE6F2EB);
   static const Color onPrimaryContainer = Color(0xFF097339);
-  static const Color secondary = Color(0xFFFFFFFF);
-  static const Color onSecondary = Color(0xFF1A1A1A);
+  static const Color secondary = Color(0xFF506352);
+  static const Color onSecondary = Color(0xFFFFFFFF);
   static const Color background = Color(0xFFF9FAFA);
   static const Color onBackground = Color(0xFF1A1A1A);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color onSurface = Color(0xFF1A1A1A);
   static const Color surfaceVariant = Color(0xFFF3F4F3);
-  static const Color onSurfaceVariant = Color(0xFF6B7280);
-  static const Color error = Color(0xFFD9534F);
+  static const Color onSurfaceVariant = Color(0xFF4B5563);
+  static const Color error = Color(0xFFB42318);
   static const Color onError = Color(0xFFFFFFFF);
   static const Color errorContainer = Color(0xFFFDEAEA);
-  static const Color onErrorContainer = Color(0xFFD9534F);
-  static const Color outline = Color(0xFFE5E7EB);
+  static const Color onErrorContainer = Color(0xFF8C1D18);
+  static const Color outline = Color(0xFF737A84);
+  // Contrast audit 2026-11-02 (docs/design/AUDIT.md): explicit slots so the
+  // booked-card tint and decorative borders stop drifting with the seed.
+  static const Color outlineVariant = Color(0xFFE5E7EB);
+  static const Color secondaryContainer = Color(0xFFD3E8D2);
+  static const Color onSecondaryContainer = Color(0xFF394B3B);
 
   // Component extras — theme config 2026-08-09.
   static const Color cardShadow = Color(0x1A000000);

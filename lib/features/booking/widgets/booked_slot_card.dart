@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:khelam/ui/core/theme/app_tokens.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/schedule_slot_item.dart';
@@ -24,66 +25,111 @@ class BookedSlotCard extends StatelessWidget {
     }
   }
 
+  /// First word of the customer name, or null when no usable name exists.
+  static String? _firstName(String? name) {
+    final String trimmed = name?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      return null;
+    }
+    return trimmed.split(' ').first;
+  }
+
+  bool get _canCall {
+    final String? contact = item.bookedByContact;
+    return contact != null && contact.isNotEmpty;
+  }
+
+  void _handleTap() {
+    // Contact wins (C20 tap-to-call); otherwise the card-level tap.
+    if (_canCall) {
+      _callBooker();
+    } else {
+      onTap?.call();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colors = Theme.of(context).colorScheme;
-    final String title = item.customerName?.split(' ').first ?? 'N/A';
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(
-          color: colors.outline,
-          width: 1,
-          strokeAlign: BorderSide.strokeAlignInside,
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme colors = theme.colorScheme;
+    final String? firstName = _firstName(item.customerName);
+    final String range = slotTimeRange(item.slot);
+    final bool canCall = _canCall;
+    final bool tappable = canCall || onTap != null;
+    return Semantics(
+      button: tappable,
+      label: firstName == null ? 'Booked, $range' : 'Booked, $range, by $firstName',
+      hint: canCall ? 'Call ${firstName ?? 'the booker'}' : null,
+      onTap: tappable ? _handleTap : null,
+      excludeSemantics: true,
+      child: Card(
+        elevation: 0,
+        color: colors.secondaryContainer,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.md),
         ),
-      ),
-      color: isDark ? colors.primaryContainer : colors.secondaryContainer,
-      child: InkWell(
-        onTap: () {
-          // Card-level tap (navigation etc.) OR call the booker when a
-          // contact is present — contact wins (C20 tap-to-call).
-          if (item.bookedByContact case final String contact
-              when contact.isNotEmpty) {
-            _callBooker();
-          } else {
-            onTap?.call();
-          }
-        },
-        borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 24),
-          child: Row(
-            children: <Widget>[
-              Text(
-                slotTimeRange(item.slot),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: colors.onSurfaceVariant,
-                  fontWeight: FontWeight.w500,
+        child: InkWell(
+          onTap: _handleTap,
+          borderRadius: BorderRadius.circular(AppRadii.md),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.xl,
+              vertical: AppSpacing.md,
+            ),
+            child: Row(
+              children: <Widget>[
+                Icon(
+                  Icons.event_busy,
+                  size: 20,
+                  color: colors.onSecondaryContainer,
                 ),
-              ),
-              Spacer(),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: <Widget>[
-                  Text(
-                    'Booked',
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: colors.primary,
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Text(
+                    range,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: colors.onSecondaryContainer,
+                      fontFeatures: const <FontFeature>[
+                        FontFeature.tabularFigures(),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'by $title',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: colors.primary,
-                    ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Flexible(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: <Widget>[
+                      Text(
+                        'Booked',
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: colors.primary,
+                        ),
+                      ),
+                      if (firstName case final String name) ...<Widget>[
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          'by $name',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: colors.primary,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
+                ),
+                if (canCall) ...<Widget>[
+                  const SizedBox(width: AppSpacing.md),
+                  Icon(Icons.call, size: 20, color: colors.primary),
                 ],
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

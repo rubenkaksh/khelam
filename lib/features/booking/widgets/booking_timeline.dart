@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:khelam/ui/core/theme/app_tokens.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../models/schedule_slot_item.dart';
@@ -26,7 +27,7 @@ class BookingTimeline extends StatelessWidget {
       children: <Widget>[
         for (int i = 0; i < items.length; i++) ...<Widget>[
           _buildCard(context, items[i]),
-          if (i < items.length - 1) const SizedBox(height: 8),
+          if (i < items.length - 1) const SizedBox(height: AppSpacing.sm),
         ],
       ],
     );
@@ -53,7 +54,7 @@ class BookingTimeline extends StatelessWidget {
       );
     }
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       child: card,
     );
   }
@@ -73,12 +74,12 @@ class BookingTimelineSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Skeletonizer(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             for (int i = 0; i < cardCount; i++) ...<Widget>[
-              if (i > 0) const SizedBox(height: 8),
+              if (i > 0) const SizedBox(height: AppSpacing.sm),
               const _SkeletonSlotCard(),
             ],
           ],
@@ -96,15 +97,18 @@ class _SkeletonSlotCard extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     return Card(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadii.md),
         side: BorderSide(
-          color: theme.colorScheme.outline,
+          color: theme.colorScheme.outlineVariant,
           width: 1,
           strokeAlign: BorderSide.strokeAlignInside,
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.xl,
+          vertical: AppSpacing.md,
+        ),
         child: Row(
           children: <Widget>[
             Text(
