@@ -1,0 +1,26 @@
+🤖 **Agent metrics — 2026-11-08**
+
+📈 **Sessions run**: 32 total (khelam · backend · commons · forkable · agent-tools) · 32 top-level / 0 subagent
+
+🔢 **Tokens**: 3.7M · Cost: $0.00 (input 699.4K · output 17.9K · cache-read 2,953.4K)
+
+🖥️ **Cache efficiency**: 80%
+
+🏗️ **Model mix**: mimo-v2.6-flash-free 99.5% · qwen3.8-flash 0.5%
+
+📊 **4-week trend**: 2.6M → 0.02M → 0.14M → 3.7M
+
+🔥 **Top 3 token hogs**:
+1. Weekly sandbox review (backend, 11-01) — 941.6K, one-off review diagnosis
+2. khelam daily triage loop (11-04) — 460.0K, automated L2 triage
+3. khelam daily triage loop (11-03) — 330.9K, automated L2 triage
+
+🧪 **Verification**: 1 full-suite/analyze · 0 integration runs
+
+🔍 **Tooling lookups**: 0 codegraph/graphify
+
+🗜️ **rtk savings**: 1.32M tokens saved (25.2% compression) this week · 679.95M all-time
+
+⚠️ **Waste** (5 incidents): tooling ×3 · process ×1 · execution ×1
+
+🎯 **Estimate accuracy**: N/A (0 cost-notes logged)

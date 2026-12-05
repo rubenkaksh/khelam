@@ -1,0 +1,13 @@
+🧑 **User metrics — 2026-08-22**
+
+📱 **Sessions initiated**: 75 top-level · 15 with delegation — active days: 7 · cadence: daily
+⏱️ **Session gaps**: longest idle 42.8h · most active day: 2026-08-19 (58.6M tokens)
+🧭 **Prompt drift (sidetrack guard)**:
+✅ destination layer missing: 0
+✅ follow-up scope extension: 0
+✅ deferred decision: 0
+✅ missing acceptance bar: 0
+✅ praise-then-scope-creep: 0
+💬 **Nudges issued**: 0 — the 2026-08-15 C20 session was focused with no scope drift; remaining 88 CSV sessions are automated (agent-tools orchestrator/build, backend scaffolding, daily triage loops)
+💡 **Cheaper phrasing** seen this week: N/A — no user-facing prompts to evaluate (single implementation session was well-scoped)
+📋 **Data source note**: session counts + tokens from weekly CSV (opencode.db collector); user-session stats from USER-SESSION STATS (computed by script); sidetrack patterns from session file text analysis (1 file only — limited signal)

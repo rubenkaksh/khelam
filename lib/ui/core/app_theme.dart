@@ -78,6 +78,9 @@ class AppTheme {
     errorContainer: AppPalette.errorContainer,
     onErrorContainer: AppPalette.onErrorContainer,
     outline: AppPalette.outline,
+    outlineVariant: AppPalette.outlineVariant,
+    secondaryContainer: AppPalette.secondaryContainer,
+    onSecondaryContainer: AppPalette.onSecondaryContainer,
   );
 
   /// Builds the dark [ColorScheme] from the same brand seed as light
@@ -118,7 +121,7 @@ class AppTheme {
       labelLarge: base.labelLarge?.copyWith(
         fontSize: 16,
         fontWeight: FontWeight.w700,
-        color: c.onPrimary,
+        color: c.onSurface,
       ),
       labelSmall: base.labelSmall?.copyWith(
         fontSize: 11,
@@ -140,18 +143,19 @@ class AppTheme {
     );
   }
 
-  /// Elevated button: primary fill, pill shape, no elevation, config padding.
+  /// Filled button: primary fill, pill shape, no elevation, config padding.
   static FilledButtonThemeData _configFilledButton(ColorScheme c, TextTheme t) {
     return FilledButtonThemeData(
       style: FilledButton.styleFrom(
         elevation: 2,
-        minimumSize: Size(0, 0),
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        minimumSize: const Size(64, 40),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
         backgroundColor: c.primary,
         foregroundColor: c.onPrimary,
-        textStyle: t.bodyMedium?.copyWith(
-          textBaseline: TextBaseline.alphabetic,
+        textStyle: t.labelLarge?.copyWith(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );
@@ -165,13 +169,14 @@ class AppTheme {
     return ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         elevation: 2,
-        minimumSize: Size(0, 0),
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        minimumSize: const Size(64, 40),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
         backgroundColor: c.primary,
         foregroundColor: c.onPrimary,
-        textStyle: t.bodyMedium?.copyWith(
-          textBaseline: TextBaseline.alphabetic,
+        textStyle: t.labelLarge?.copyWith(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );
@@ -184,13 +189,14 @@ class AppTheme {
   ) {
     return OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        minimumSize: Size(0, 0),
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        minimumSize: const Size(64, 40),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
         backgroundColor: c.surface,
         foregroundColor: c.primary,
-        textStyle: t.bodyMedium?.copyWith(
-          textBaseline: TextBaseline.alphabetic,
+        textStyle: t.labelLarge?.copyWith(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
         ),
         side: BorderSide(color: c.outline, width: 1),
       ),

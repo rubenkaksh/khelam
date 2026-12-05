@@ -1,0 +1,19 @@
+📊 **Weekly Review 2026-11-08 — 32 sessions · 3.7M tokens · $0.00 cost**
+
+🚀 **What shipped this week** (5 groups):
+1. **UI polish pass** — Opus audit drove 16 contrast/semantics/token tasks across booking, home and auth views (commit ac4fbf2).
+2. **Design baseline docs** — PRODUCT.md plus docs/design/AUDIT.md and POLISH-TASKS.md now track the app visual standard.
+3. **Build unblock** — intl ^0.20.2 and samseer ^0.5.0 pin fixes unstuck pub get.
+4. **Daily triage loops** — automated L2 triage ran across khelam, commons and forkable all week (Loop-Ready 100/100).
+5. **Handoff docs** — polish-pass session handoff committed (ab03983); 16/16 tasks verified static, 100 tests green.
+
+⚠️ **Top waste** — 32 CSV sessions produced only 1 session file (2026-11-02.md), and that file logged 0 codegraph/graphify lookups despite khelam being indexed.
+
+✅ **Resolved this cycle** — polish wave completed and verified in one day (16/16 static, analyze clean, 100 tests); no sandbox guard retries this week.
+
+🎯 **Focus next week** (what / why / who):
+1. **Session file every day** — one file for 32 sessions breaks review context. _Why: Hard Rule #1 gap. Who: main agent._
+2. **Decide Google client-ID rotation** — security action has survived 5+ reviews with no date. _Why: undated risk deferral. Who: user._
+3. **One-shot tooling hygiene** — bump agent-tools pin (7c6a82a to 5fd6a7b), repair hooksPath, add ~/.local/bin to review PATH so freshness checks stop false-failing. _Why: recurring drift + broken check. Who: tooling owner._
+
+📄 Full review: docs/reviews/2026-11-08.md

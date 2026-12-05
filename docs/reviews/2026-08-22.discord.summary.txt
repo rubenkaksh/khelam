@@ -1,0 +1,17 @@
+📊 **Weekly Review 2026-08-22 — 89 sessions · 277.9M tokens · $4.53 cost**
+
+🚀 **What shipped this week** (3 groups):
+1. **Real turfs + booking flow** — C20 end-to-end: real `GET /turfs` API, card-based selection (name/address/price/rating), customer name+phone in booking payload, tap-to-call via `url_launcher` (PR #5)
+2. **Backend stability** — booking 500 fixed (migration applied, was P2022); schedule regression reverted to slots-only per user decision
+3. **Tooling + automation** — agent-tools drift surfaced; daily triage loops running; Librosa audio service scaffolded in backend
+
+⚠️ **Top waste** — orchestrator prompt loading burned 165.6M tokens (60% of week) on one agent-tools session; no cost-note logged
+
+✅ **Resolved this cycle** — C20 real turfs complete; booking migration P2022 fixed; agent-tools drift identified
+
+🎯 **Focus next week** (what / why / who):
+1. **Enforce daily session files** — 1 file for 89 CSV sessions; Hard Rule #1 gap. _Why: handoff backbone breaks without them. Who: agent._
+2. **Close Open Actions** — OA#12 (README refresh) + OA#13 (Google client-ID rotation date, security-relevant). _Why: two-review policy. Who: user + agent._
+3. **Bump agent-tools version** — pull + update version pin. _Why: stale pin flags at next review. Who: agent._
+
+📄 Full review: docs/reviews/2026-08-22.md

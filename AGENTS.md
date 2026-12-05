@@ -4,7 +4,7 @@ Inherits the global software-engineer instructions at `~/.config/opencode/AGENTS
 
 ## Skills (automatic routing)
 
-Skills load automatically by task — the global **Skill Routing** table in `~/.config/opencode/AGENTS.md` maps task types to skills (brainstorming before features, diagnose for bugs, flutter-* per task, grill-me for design stress-tests, loop-* for runs, etc.). **Full 46-skill inventory + complete table: `~/projects/agent-tools/docs/skills-inventory.md`.** Want a skill loaded for a task? Just name it — an explicit user mention beats the table.
+Skills load automatically by task — the global **Skill Routing** table in `~/.config/opencode/AGENTS.md` maps task types to skills (brainstorming before features, diagnose for bugs, flutter-* per task, grill-me for design stress-tests, loop-* for runs, etc.). **Full 46-skill inventory + complete table: `~/projects/infra/agent-tools/docs/skills-inventory.md`.** Want a skill loaded for a task? Just name it — an explicit user mention beats the table.
 
 ## Hard Rule #1 — Daily Session File (khelam lifecycle)
 
@@ -18,7 +18,7 @@ Skills load automatically by task — the global **Skill Routing** table in `~/.
 
 ## Project Conventions
 
-- **Base-template tooling**: `scripts/` + the pre-commit gate are thin wrappers delegating to **agent-tools** (`~/projects/agent-tools`, the tooling canonical — see its AGENTS.md). Consumers pin agent-tools via `scripts/agent-tools.version` (commit sha); the weekly review's `agent_tools_version_check()` flags drift mechanically. Never edit agent-tools scripts khelam-first.
+- **Base-template tooling**: `scripts/` + the pre-commit gate are thin wrappers delegating to **agent-tools** (`~/projects/infra/agent-tools`, the tooling canonical — see its AGENTS.md). Consumers pin agent-tools via `scripts/agent-tools.version` (commit sha); the weekly review's `agent_tools_version_check()` flags drift mechanically. Never edit agent-tools scripts khelam-first.
 - **Sandbox/guard**: global `external_directory` allows `~/projects/sandbox/**` + 3 unrelocatables + narrow `/tmp`; everything else asks. This repo is a **temporary L3 test workspace** (see `docs/sandbox/test-window.md`, revoke 08-21). Full policy in forkable's AGENTS.md Sandbox section: never bypass the global deny-list, ask-shift work into `~/projects/sandbox/`, deny-deferral → `~/projects/sandbox/logs/deny-deferred-*.log` (weekly review surveys it).
 - **Integration tests**: `integration_test/*_test.dart` run against the live backend (emulator-5554). Only run when the live path changed or the user asks — the session file records the last verified state.
 - **Commons consumer check**: after any `commons` change (or a consumer pubspec change), run `flutter analyze` in both `khelam` and `forkable` before committing — don't wait for the weekly review.

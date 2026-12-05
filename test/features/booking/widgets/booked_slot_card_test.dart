@@ -47,7 +47,7 @@ void main() {
     expect(find.text('by Team'), findsOneWidget);
   });
 
-  testWidgets('BookedSlotCard shows N/A when no customer name', (
+  testWidgets('BookedSlotCard omits the booker line when no customer name', (
     WidgetTester tester,
   ) async {
     final ScheduleSlotItem item = ScheduleSlotItem(
@@ -61,7 +61,8 @@ void main() {
       ),
     );
 
-    expect(find.text('by N/A'), findsOneWidget);
+    expect(find.textContaining('by '), findsNothing);
+    expect(find.text('Booked'), findsOneWidget);
   });
 
   testWidgets('BookedSlotCard shows time range and Booked label', (

@@ -1,9 +1,9 @@
 #!/bin/bash
 # Thin wrapper (agent-tools pivot) — canonical logic lives in the shared tool
-# repo (~/projects/agent-tools); pin: scripts/agent-tools.version. This file
+# repo (~/projects/infra/agent-tools); pin: scripts/agent-tools.version. This file
 # only resolves the tool repo and delegates — do not add logic here.
 set -euo pipefail
-AGENT_TOOLS="${AGENT_TOOLS:-$HOME/projects/agent-tools}"
+AGENT_TOOLS="${AGENT_TOOLS:-$HOME/projects/infra/agent-tools}"
 REPO="${REPO:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 TOOL="$AGENT_TOOLS/scripts/review_chart.py"
 if [ ! -f "$TOOL" ]; then

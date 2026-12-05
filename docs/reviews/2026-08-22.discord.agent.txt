@@ -1,0 +1,15 @@
+🤖 **Agent metrics — 2026-08-22**
+
+📈 **Sessions run**: 89 total (khelam 31 · backend 32 · agent-tools 26) — 74 top-level / 15 subagent
+🔢 **Tokens**: 277.9M · Cost: $4.53 — input 6.9M / output 0.6M / cache-read 268.4M
+🖥️ **Cache efficiency**: 96.6%
+🏗️ **Model mix**: deepseek-v4-flash 60% · mimo-v2.5 19% · gpt-5.6-luna 17% · mimo-v2.5-pro 4% · qwen3.7-plus 0.4% · qwen3.7-max 0.1%
+📊 **4-week trend**: 306.5M → 585.3M → 277.9M (volatile — single mega-sessions dominate)
+🔥 **Top 3 token hogs**:
+1. Orchestrator prompt loading — 165.6M tokens (agent-tools, deepseek-v4-flash)
+2. Librosa audio plan review — 44.7M tokens (backend, mimo-v2.5)
+3. LLM routing redesign — 6.5M tokens (agent-tools, mimo-v2.5)
+🧪 **Verification**: 2 full-suite/analyze runs (C20 feature work, both justified)
+🔍 **Tooling lookups**: 0 codegraph/graphify logged in session file (MECHANICAL CHECK: 5 files with usage vs 11 grep/read — but only 1 session file exists this week)
+⚠️ **Waste** (3 incidents): process ×1 (session-file gap — 1 file for 89 sessions) · tooling ×1 (agent-tools version drift) · verification ×1 (165.6M prompt load, no cost-note)
+🎯 **Estimate accuracy**: N/A (no cost-note estimates logged this week)

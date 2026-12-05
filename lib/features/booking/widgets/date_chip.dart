@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:khelam/ui/core/theme/app_tokens.dart';
 
 class DateChip extends StatelessWidget {
   const DateChip({
@@ -15,40 +16,55 @@ class DateChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ColorScheme colors = Theme.of(context).colorScheme;
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme colors = theme.colorScheme;
     final bool isToday = _isSameDay(date, DateTime.now());
+    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final String fullDate = DateFormat('EEEE d MMMM').format(date);
 
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: isToday ? 'Today, $fullDate' : fullDate,
       onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        decoration: BoxDecoration(
-          color: selected ? colors.primary : colors.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(24),
-          border: isToday && !selected
-              ? Border.all(color: colors.primary, width: 1.5)
-              : null,
+      excludeSemantics: true,
+      child: Material(
+        color: selected ? colors.primary : colors.surfaceContainerHighest,
+        animationDuration: reduceMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 200),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.xl),
+          side: isToday && !selected
+              ? BorderSide(color: colors.primary, width: 1.5)
+              : BorderSide.none,
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Text(
-              DateFormat('EEE').format(date),
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: selected ? colors.onPrimary : colors.onSurfaceVariant,
-              ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  DateFormat('EEE').format(date),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: selected ? colors.onPrimary : colors.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  date.day.toString(),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: selected ? colors.onPrimary : colors.onSurface,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              date.day.toString(),
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: selected ? colors.onPrimary : colors.onSurface,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
