@@ -1,0 +1,20 @@
+🧑 **User metrics — 2026-11-08**
+
+📱 **Sessions initiated**: 32 top-level · 0 with delegation
+
+🗓️ **Active days**: 7 · cadence: daily triage loops 11-01 to 11-06 plus polish work 11-02
+
+⏱️ **Session gaps**: longest idle 24.0h · most active day 2026-11-01 (1.1M)
+
+🧭 **Prompt drift (sidetrack guard)**:
+✅ destination layer missing: 0
+✅ follow-up scope extension: 0
+✅ deferred decision: 0
+✅ missing acceptance bar: 0
+✅ praise-then-scope-creep: 0
+
+💬 **Nudges issued**: 0
+
+💡 **Cheaper phrasing** seen this week: none observed (the week single session file captured no user prompts)
+
+📋 **Data source note**: sessions/gaps from opencode.db · tokens/cost from weekly CSV · drift from session-file text (only 1 file this week)
