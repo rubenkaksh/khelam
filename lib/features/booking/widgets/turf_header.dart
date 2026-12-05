@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:khelam/ui/core/theme/app_tokens.dart';
 
 import '../models/turf_summary.dart';
 
@@ -11,23 +12,32 @@ class TurfHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final ColorScheme colors = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.sm,
+      ),
       child: Row(
         children: <Widget>[
-          CircleAvatar(
-            backgroundColor: colors.primaryContainer,
-            child: Text(
-              turf.name.isNotEmpty ? turf.name[0] : '?',
-              style: TextStyle(color: colors.onPrimaryContainer),
+          ExcludeSemantics(
+            child: CircleAvatar(
+              backgroundColor: colors.primaryContainer,
+              child: Text(
+                turf.name.isNotEmpty ? turf.name[0] : '?',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: colors.onPrimaryContainer,
+                ),
+              ),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
                   turf.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -35,12 +45,14 @@ class TurfHeader extends StatelessWidget {
                 if (turf.address case final String address)
                   Text(
                     address,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: colors.onSurfaceVariant,
                     ),
                   ),
                 if (turf.pricePerHour != null || turf.rating != null) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSpacing.xs),
                   Row(
                     children: <Widget>[
                       if (turf.pricePerHour case final double price) ...[
@@ -52,10 +64,15 @@ class TurfHeader extends StatelessWidget {
                                 fontWeight: FontWeight.w600,
                               ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSpacing.sm),
                       ],
                       if (turf.rating case final double rating) ...[
-                        Icon(Icons.star_rounded, size: 14, color: colors.tertiary),
+                        Icon(
+                          Icons.star_rounded,
+                          size: 14,
+                          color: colors.tertiary,
+                          semanticLabel: 'Rating',
+                        ),
                         const SizedBox(width: 2),
                         Text(
                           rating.toStringAsFixed(1),
@@ -68,15 +85,10 @@ class TurfHeader extends StatelessWidget {
               ],
             ),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            decoration: BoxDecoration(
-              color: colors.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Text(
-              'All Day',
-              style: Theme.of(context).textTheme.labelMedium,
+          Text(
+            'All day',
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+              color: colors.onSurfaceVariant,
             ),
           ),
         ],

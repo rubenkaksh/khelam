@@ -31,7 +31,7 @@ class HomeView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Icon(Icons.sports_soccer, size: 64),
+            const ExcludeSemantics(child: Icon(Icons.sports_soccer, size: 64)),
             const SizedBox(height: 16),
             Text(
               'Welcome to Khelam',
@@ -39,7 +39,7 @@ class HomeView extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Book turf slots for your team.',
+              "See today's bookings and open slots at a glance.",
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 24),

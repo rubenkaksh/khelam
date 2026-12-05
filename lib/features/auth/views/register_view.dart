@@ -135,10 +135,13 @@ class _RegisterViewState extends State<RegisterView> {
                             if (message != null) ...<Widget>[
                               Padding(
                                 padding: const EdgeInsets.only(top: 16),
-                                child: Text(
-                                  message,
-                                  style: TextStyle(
-                                    color: Theme.of(c).colorScheme.error,
+                                child: Semantics(
+                                  liveRegion: true,
+                                  child: Text(
+                                    message,
+                                    style: Theme.of(c).textTheme.bodyMedium?.copyWith(
+                                      color: Theme.of(c).colorScheme.error,
+                                    ),
                                   ),
                                 ),
                               ),

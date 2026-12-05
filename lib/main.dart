@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:samseer/samseer.dart';
@@ -17,7 +18,7 @@ Future<void> main() async {
   // shake) to open the request/response log. Wired into the GoRouter
   // navigator key and the shared Dio client below.
   final Samseer samseer = Samseer(
-    configuration: const SamseerConfiguration(showFloatingBubble: true),
+    configuration: const SamseerConfiguration(showFloatingBubble: kDebugMode),
   );
 
   configureDependencies(samseer: samseer);

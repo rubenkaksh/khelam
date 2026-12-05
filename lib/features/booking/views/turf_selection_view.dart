@@ -85,13 +85,16 @@ class _TurfSelectionViewState extends State<TurfSelectionView> {
             },
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: AppFilledButton(
-            text: 'Continue',
-            onPressed: state.selectedTurfId == null
-                ? null
-                : () => cubit.confirm(),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: AppFilledButton(
+              text: 'Continue',
+              onPressed: state.selectedTurfId == null
+                  ? null
+                  : () => cubit.confirm(),
+            ),
           ),
         ),
       ],
@@ -115,95 +118,100 @@ class _TurfCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ColorScheme colors = Theme.of(context).colorScheme;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      elevation: 0,
-      color: selected ? colors.primaryContainer : colors.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: selected ? colors.primary : colors.outlineVariant,
-          width: selected ? 2 : 1,
+    return Semantics(
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      button: true,
+      child: Card(
+        margin: const EdgeInsets.only(bottom: 12),
+        elevation: 0,
+        color: selected ? colors.primaryContainer : colors.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: selected ? colors.primary : colors.outlineVariant,
+            width: selected ? 2 : 1,
+          ),
         ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            _TurfCoverImage(
-              coverImageUrl: turf.coverImageUrl,
-              width: 96,
-              height: 96,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      turf.name,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (turf.address case final String address) ...[
-                      const SizedBox(height: 4),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              _TurfCoverImage(
+                coverImageUrl: turf.coverImageUrl,
+                width: 96,
+                height: 96,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
                       Text(
-                        address,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: colors.onSurfaceVariant,
+                        turf.name,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                      if (turf.address case final String address) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          address,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: colors.onSurfaceVariant),
                         ),
+                      ],
+                      const SizedBox(height: 8),
+                      Row(
+                        children: <Widget>[
+                          if (turf.pricePerHour case final double price) ...[
+                            Text(
+                              _formatPrice(price),
+                              style: Theme.of(context).textTheme.labelLarge
+                                  ?.copyWith(
+                                    color: colors.primary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                            ),
+                            const SizedBox(width: 12),
+                          ],
+                          if (turf.rating case final double rating) ...[
+                            Icon(
+                              Icons.star_rounded,
+                              size: 16,
+                              color: colors.tertiary,
+                            ),
+                            const SizedBox(width: 2),
+                            Text(
+                              rating.toStringAsFixed(1),
+                              style: Theme.of(context).textTheme.labelMedium,
+                            ),
+                          ],
+                        ],
                       ),
                     ],
-                    const SizedBox(height: 8),
-                    Row(
-                      children: <Widget>[
-                        if (turf.pricePerHour case final double price) ...[
-                          Text(
-                            _formatPrice(price),
-                            style: Theme.of(context).textTheme.labelLarge
-                                ?.copyWith(
-                                  color: colors.primary,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                          ),
-                          const SizedBox(width: 12),
-                        ],
-                        if (turf.rating case final double rating) ...[
-                          Icon(
-                            Icons.star_rounded,
-                            size: 16,
-                            color: colors.tertiary,
-                          ),
-                          const SizedBox(width: 2),
-                          Text(
-                            rating.toStringAsFixed(1),
-                            style: Theme.of(context).textTheme.labelMedium,
-                          ),
-                        ],
-                      ],
-                    ),
-                  ],
+                  ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(right: 8, top: 12),
-              child: Icon(
-                selected
-                    ? Icons.check_circle_rounded
-                    : Icons.radio_button_unchecked,
-                size: 20,
-                color: selected ? colors.primary : colors.outline,
+              Padding(
+                padding: const EdgeInsets.only(right: 8, top: 12),
+                child: ExcludeSemantics(
+                  child: Icon(
+                    selected
+                        ? Icons.check_circle_rounded
+                        : Icons.radio_button_unchecked,
+                    size: 20,
+                    color: selected ? colors.primary : colors.outline,
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -241,6 +249,7 @@ class _TurfCoverImage extends StatelessWidget {
       width: width,
       height: height,
       fit: BoxFit.cover,
+      cacheWidth: (width * MediaQuery.devicePixelRatioOf(context)).round(),
       errorBuilder: (_, __, ___) => _placeholder(context),
     );
   }

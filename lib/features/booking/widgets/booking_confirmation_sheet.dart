@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import 'package:commons/commons.dart';
 import '../models/slot.dart';
+import 'slot_time_range.dart';
 
 /// Result returned when the user confirms a booking via [BookingConfirmationSheet].
 class BookingResult {
@@ -73,13 +73,9 @@ class _BookingConfirmationSheetState extends State<BookingConfirmationSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final DateFormat timeFormat = DateFormat('hh:mm a');
-    final String startTime = timeFormat.format(widget.slot.startTime);
-    final String endTime = timeFormat.format(widget.slot.endTime);
-
     return FormBottomSheet(
       title: 'Confirm Booking',
-      subtitle: '$startTime – $endTime',
+      subtitle: slotTimeRange(widget.slot),
       body: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
